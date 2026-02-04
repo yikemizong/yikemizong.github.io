@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陕西眉县猕猴桃 - 正宗产地直销</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: #2a5c2a;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        
+        /* LOGO图片样式 */
+        .logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 5px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #ffcc00;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: #ffcc00;
+        }
+        
+        nav a.active {
+            color: #ffcc00;
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #ffcc00;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ff3333;
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 主要内容区 */
+        .main-content {
+            padding: 40px 0;
+            min-height: calc(100vh - 150px);
+        }
+        
+        /* 页部分通用样式 */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2a5c2a;
+            font-size: 32px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #ffcc00;
+        }
+        
+        /* 首页样式 */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1592924637382-7a42c8c6139e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ffcc00;
+            color: #2a5c2a;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e6b800;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: #2a5c2a;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1e451e;
+        }
+        
+        .news-section {
+            margin-top: 60px;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .news-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .news-img {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .news-content {
+            padding: 25px;
+        }
+        
+        .news-content h3 {
+            color: #2a5c2a;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .news-content p {
+            color: #666;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 72px; /* 3行文字的大概高度 */
+        }
+        
+        .news-date {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* 商品详情页样式 */
+        .product-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .product-images {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        /* 轮播图样式 */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-slide {
+            display: flex;
+            width: 400%; /* 4张图片，每张占100% */
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide img {
+            flex: 0 0 25%; /* 每张图片占25%宽度 */
+            width: 25%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 轮播按钮 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: #2a5c2a;
+            transition: all 0.3s;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .carousel-btn:hover {
+            background-color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .prev-btn {
+            left: 15px;
+        }
+        
+        .next-btn {
+            right: 15px;
+        }
+        
+        /* 轮播指示器 */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .indicator.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+        
+        .indicator:hover {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .product-title {
+            font-size: 32px;
+            color: #2a5c2a;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 28px;
+            color: #e63946;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .product-features {
+            margin-bottom: 30px;
+        }
+        
+        .product-features h3 {
+            color: #2a5c2a;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature i {
+            color: #2a5c2a;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+        
+        .nutrition-section {
+            margin-top: 60px;
+        }
+        
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .nutrition-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nutrition-icon {
+            font-size: 40px;
+            color: #2a5c2a;
+            margin-bottom: 15px;
+        }
+        
+        /* 服务中心样式 */
+        .service-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 18px;
+            color: #555;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .service-card {
+            background-color: white;
+            padding: 35px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 50px;
+            color: #2a5c2a;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            color: #2a5c2a;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .purchase-steps {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .purchase-steps h3 {
+            text-align: center;
+            color: #2a5c2a;
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: #2a5c2a;
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* 购物车页面样式 */
+        .cart-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .cart-items {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin-right: 25px;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 20px;
+            color: #2a5c2a;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-price {
+            font-size: 18px;
+            color: #e63946;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cart-item-total {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2a5c2a;
+            min-width: 120px;
+            text-align: right;
+        }
+        
+        .cart-summary {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-row.total {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2a5c2a;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .empty-cart-icon {
+            font-size: 80px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart h3 {
+            color: #2a5c2a;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        /* 新闻详情页面样式 */
+        .news-detail-page {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+        }
+        
+        .news-detail-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .news-detail-img {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .news-detail-title {
+            font-size: 32px;
+            color: #2a5c2a;
+            margin-bottom: 15px;
+        }
+        
+        .news-detail-date {
+            color: #999;
+            font-size: 16px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .news-detail-date i {
+            color: #2a5c2a;
+        }
+        
+        .news-detail-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .news-detail-content p {
+            margin-bottom: 20px;
+        }
+        
+        .back-to-news {
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: #2a5c2a;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #ffcc00;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .page-title {
+                font-size: 28px;
+            }
+            
+            .product-detail {
+                flex-direction: column;
+            }
+            
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            .news-detail-page {
+                padding: 20px;
+            }
+            
+            .news-detail-title {
+                font-size: 26px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cart-item-image {
+                width: 100%;
+                height: 200px;
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .cart-item-total {
+                text-align: left;
+                margin-top: 15px;
+                min-width: auto;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .cart-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            /* 响应式轮播图 */
+            .carousel-container {
+                height: 400px;
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            /* 新闻网格响应式 */
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 20px;
+            }
+            
+            .news-img {
+                height: 180px;
+            }
+        }
+        
+        /* 移动端小屏幕调整 */
+        @media (max-width: 480px) {
+            .logo {
+                gap: 8px;
+            }
+            
+            .logo h1 {
+                font-size: 20px;
+            }
+            
+            .logo-img {
+                height: 35px;
+            }
+            
+            .news-detail-title {
+                font-size: 22px;
+            }
+            
+            .news-detail-img {
+                height: 250px;
+            }
+            
+            .cart-item {
+                padding: 15px;
+            }
+            
+            /* 移动端轮播图 */
+            .carousel-container {
+                height: 300px;
+            }
+            
+            .carousel-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .prev-btn {
+                left: 10px;
+            }
+            
+            .next-btn {
+                right: 10px;
+            }
+            
+            /* 新闻网格移动端 */
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .news-img {
+                height: 160px;
+            }
+            
+            .news-content p {
+                -webkit-line-clamp: 2;
+                min-height: 48px; /* 2行文字的大概高度 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo" id="logo-home">
+                <img src="images/微信图片_20251110225547_12_348.png" alt="陕西眉县猕猴桃" class="logo-img">
+                <h1>陕西<span>眉县猕猴桃</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">首页</a></li>
+                    <li><a href="#" class="nav-link" data-page="product">商品详情</a></li>
+                    <li><a href="#" class="nav-link" data-page="service">服务中心</a></li>
+                    <li>
+                        <a href="#" class="cart-icon" id="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="main-content container">
+        <!-- 首页 -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h2>陕西眉县猕猴桃</h2>
+                <p>中国猕猴桃之乡，国家地理标志产品。源自秦岭北麓，自然生长，富含维生素C，口感酸甜适中，营养丰富。</p>
+                <a href="#" class="btn" data-page="product">立即购买</a>
+            </div>
+            
+            <div class="news-section">
+                <h2 class="page-title">眉县猕猴桃新闻动态</h2>
+                <div class="news-grid">
+                    <div class="news-card" data-news="1">
+                        <div class="news-img" style="background-image: url('images/W020251011366636887878_ORIGIN.jpg');"></div>
+                        <div class="news-content">
+                            <h3>眉县猕猴桃荣获国家地理标志保护产品</h3>
+                            <p>眉县猕猴桃，酸甜刚刚好。眉县位于关中平原西部，南靠秦岭、北跨渭河，是中国猕猴桃之乡、中国温泉之乡和秦岭主峰太白山所在地。全县猕猴桃种植面积30.2万亩，年产量53.9万吨，综合产值60亿元。</p>
+                            <div class="news-date">2025年10月11日</div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-news="2">
+                        <div class="news-img" style="background-image: url('images/b21c8701a18b87d6fdd2a600d26b06291e30fd96.jpg');"></div>
+                        <div class="news-content">
+                            <h3>眉县猕猴桃：开启全球"美味之旅"</h3>
+                            <p>眉县猕猴桃的市场半径也随之扩大，目前已出口至东南亚、俄罗斯等26个地区和国家。"通过建立海外仓和跨境物流体系，我们年出口猕猴桃1.85万吨，实现销售额1.54亿元，国际份额持续提升。"杨金娥介绍。</p>
+                            <div class="news-date">2026年1月28日</div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card" data-news="3">
+                        <div class="news-img" style="background-image: url('images/u=3251602740,3877649081&fm=253&app=138&f=JPEG.jpg');"></div>
+                        <div class="news-content">
+                            <h3>陕西眉县猕猴桃的幸福守望：聚"果"成链 以果兴农</h3>
+                            <p>陕西省宝鸡市眉县地处秦岭北麓，光照充足、昼夜温差大，全年2000小时以上的充足光照，让这里成为国内外公认的猕猴桃最佳优生区。"酸甜刚刚好"的眉县猕猴桃从这里出发，走向全国，乃至世界。</p>
+                            <div class="news-date">2026年01月06日</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品详情页 -->
+        <section id="product" class="page">
+            <h2 class="page-title">眉县猕猴桃详情</h2>
+            
+            <div class="product-detail">
+                <div class="product-images">
+                    <!-- 轮播图部分 -->
+                    <div class="carousel-container">
+                        <div class="carousel-slide">
+                            <img src="images/97617f3bb8d03a11ba935141c2e6455f.jpeg" alt="眉县猕猴桃">
+                            <img src="images/u=64185681,569230121&fm=253&fmt=auto&app=138&f=JPEG.jpg" alt="眉县猕猴桃">
+                            <img src="images/u=1199343702,545835464&fm=253&fmt=auto&app=138&f=JPEG.jpg" alt="眉县猕猴桃">
+                            <img src="images/u=3645998879,1608614913&fm=253&app=138&f=JPEG.jpg" alt="眉县猕猴桃">
+                        </div>
+                        
+                        <!-- 左右切换按钮 -->
+                        <button class="carousel-btn prev-btn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        
+                        <!-- 轮播指示器 -->
+                        <div class="carousel-indicators">
+                            <div class="indicator active" data-index="0"></div>
+                            <div class="indicator" data-index="1"></div>
+                            <div class="indicator" data-index="2"></div>
+                            <div class="indicator" data-index="3"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <h1 class="product-title">陕西眉县绿心猕猴桃</h1>
+                    <div class="product-price">¥28.80 <span style="font-size: 16px; color: #999; text-decoration: line-through;">¥35.00</span></div>
+                    <p class="product-description">眉县猕猴桃，中国国家地理标志产品。产自陕西眉县，这里是世界猕猴桃原产地，中国猕猴桃之乡。我们的猕猴桃采用生态种植，无农药残留，自然成熟，酸甜可口，营养丰富。</p>
+                    
+                    <div class="product-features">
+                        <h3>产品特点</h3>
+                        <div class="features-grid">
+                            <div class="feature">
+                                <i class="fas fa-leaf"></i>
+                                <span>生态种植，无农药</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-truck"></i>
+                                <span>产地直发，新鲜直达</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-award"></i>
+                                <span>国家地理标志产品</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-heart"></i>
+                                <span>富含维生素C</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <span>数量：</span>
+                        <button class="quantity-btn" id="decrease">-</button>
+                        <input type="text" class="quantity-input" id="quantity" value="1">
+                        <button class="quantity-btn" id="increase">+</button>
+                    </div>
+                    
+                    <button class="btn" id="addToCart">加入购物车</button>
+                </div>
+            </div>
+            
+            <div class="nutrition-section">
+                <h2 class="page-title">营养价值</h2>
+                <div class="nutrition-grid">
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h3>维生素C</h3>
+                        <p>每100g猕猴桃含维生素C约62mg，是柑橘的3倍，苹果的20倍。</p>
+                    </div>
+                    
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>膳食纤维</h3>
+                        <p>富含膳食纤维，有助于促进肠道蠕动，改善消化功能。</p>
+                    </div>
+                    
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>抗氧化物质</h3>
+                        <p>含有丰富的抗氧化物质，有助于延缓衰老，增强免疫力。</p>
+                    </div>
+                    
+                    <div class="nutrition-card">
+                        <div class="nutrition-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>微量元素</h3>
+                        <p>富含钾、钙、镁、铁等多种矿物质，有助于维持身体正常代谢。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 服务中心 -->
+        <section id="service" class="page">
+            <h2 class="page-title">服务中心</h2>
+            <p class="service-intro">我们提供全方位的购买渠道和售后服务，确保您能方便快捷地购买到正宗的陕西眉县猕猴桃，并享受优质的购物体验。</p>
+            
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>在线购买</h3>
+                    <p>通过我们的官方网站、微信小程序或合作电商平台直接下单购买，全国包邮。</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>实体店购买</h3>
+                    <p>在全国各大城市设有专卖店和合作超市，可前往实体店选购。</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>电话订购</h3>
+                    <p>拨打客服热线 029-87113701，我们的客服将为您提供订购服务。</p>
+                </div>
+            </div>
+            
+            <div class="purchase-steps">
+                <h3>购买流程</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>选择商品</h4>
+                        <p>浏览商品详情，选择您喜欢的猕猴桃品种和规格</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>加入购物车</h4>
+                        <p>选择购买数量，将商品加入购物车</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>下单支付</h4>
+                        <p>填写收货地址，选择支付方式完成支付</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>收货评价</h4>
+                        <p>收到商品后确认品质，并给予评价</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 购物车页面 -->
+        <section id="cart" class="page">
+            <h2 class="page-title">我的购物车</h2>
+            
+            <div class="cart-container">
+                <div class="cart-header">
+                    <h3>购物车商品 (<span id="cart-item-count">0</span>件)</h3>
+                    <a href="#" class="btn btn-secondary" data-page="product">继续购物</a>
+                </div>
+                
+                <div id="cart-items-container">
+                    <!-- 购物车商品将通过JavaScript动态填充 -->
+                </div>
+                
+                <div id="cart-summary-container">
+                    <!-- 购物车汇总将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- 新闻详情页 -->
+        <section id="news-detail" class="page">
+            <div class="news-detail-page">
+                <div class="back-to-news">
+                    <a href="#" class="btn" data-page="home"><i class="fas fa-arrow-left"></i> 返回新闻列表</a>
+                </div>
+                
+                <div class="news-detail-header">
+                    <div class="news-detail-img" id="news-detail-image"></div>
+                    <h1 class="news-detail-title" id="news-detail-title">新闻标题</h1>
+                    <div class="news-detail-date">
+                        <i class="far fa-calendar-alt"></i>
+                        <span id="news-detail-date">2023年10月15日</span>
+                    </div>
+                </div>
+                
+                <div class="news-detail-content" id="news-detail-content">
+                    <!-- 新闻内容将通过JavaScript动态填充 -->
+                </div>
+                
+                <div class="back-to-news" style="margin-top: 50px;">
+                    <a href="#" class="btn" data-page="home"><i class="fas fa-arrow-left"></i> 返回新闻列表</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>陕西眉县猕猴桃直销平台，致力于将最正宗的眉县猕猴桃直接送到消费者手中，减少中间环节，保证产品新鲜度和价格优势。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="#" data-page="home">首页</a></li>
+                        <li><a href="#" data-page="product">商品详情</a></li>
+                        <li><a href="#" data-page="service">服务中心</a></li>
+                        <li><a href="#" data-page="cart">我的订单</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>陕西省宝鸡市眉县猕猴桃产业园区</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>029-87113701</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>service@meixiankiwi.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 陕西眉县猕猴桃直销平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 购物车数据 - 模拟一些初始数据
+        let cartItems = [
+            {
+                id: 1,
+                name: "陕西眉县绿心猕猴桃",
+                price: 28.80,
+                quantity: 2,
+                image: "images/97617f3bb8d03a11ba935141c2e6455f.jpeg"
+            },
+            {
+                id: 2,
+                name: "眉县黄心猕猴桃",
+                price: 35.50,
+                quantity: 1,
+                image: "images/u=64185681,569230121&fm=253&fmt=auto&app=138&f=JPEG.jpg"
+            }
+        ];
+        
+        // 页面切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有导航链接和页面
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            // 页面切换函数
+            function switchPage(pageId) {
+                // 隐藏所有页面
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // 显示目标页面
+                document.getElementById(pageId).classList.add('active');
+                
+                // 更新导航链接状态
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // 如果是购物车页面，更新购物车显示
+                if (pageId === 'cart') {
+                    updateCartDisplay();
+                }
+            }
+            
+            // 为导航链接添加点击事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    switchPage(pageId);
+                });
+            });
+            
+            // LOGO点击返回首页
+            document.getElementById('logo-home').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchPage('home');
+            });
+            
+            // 购物车图标点击事件
+            document.getElementById('cart-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchPage('cart');
+            });
+            
+            // 轮播图功能
+            const carouselSlide = document.querySelector('.carousel-slide');
+            const carouselItems = document.querySelectorAll('.carousel-slide img');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentIndex = 0;
+            const totalItems = carouselItems.length;
+            
+            // 更新轮播图位置
+            function updateCarousel() {
+                // 移动轮播图
+                carouselSlide.style.transform = `translateX(-${currentIndex * 25}%)`;
+                
+                // 更新指示器
+                indicators.forEach((indicator, index) => {
+                    if (index === currentIndex) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            // 下一张图片
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalItems;
+                updateCarousel();
+            }
+            
+            // 上一张图片
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+                updateCarousel();
+            }
+            
+            // 点击指示器跳转到对应图片
+            if (indicators.length > 0) {
+                indicators.forEach(indicator => {
+                    indicator.addEventListener('click', function() {
+                        currentIndex = parseInt(this.getAttribute('data-index'));
+                        updateCarousel();
+                    });
+                });
+            }
+            
+            // 按钮事件
+            if (nextBtn && prevBtn) {
+                nextBtn.addEventListener('click', nextSlide);
+                prevBtn.addEventListener('click', prevSlide);
+            }
+            
+            // 自动轮播（可选）
+            let autoSlideInterval;
+            function startAutoSlide() {
+                autoSlideInterval = setInterval(nextSlide, 5000); // 每5秒自动切换
+            }
+            
+            function stopAutoSlide() {
+                clearInterval(autoSlideInterval);
+            }
+            
+            // 鼠标悬停时停止自动轮播，离开时恢复
+            const carouselContainer = document.querySelector('.carousel-container');
+            if (carouselContainer) {
+                carouselContainer.addEventListener('mouseenter', stopAutoSlide);
+                carouselContainer.addEventListener('mouseleave', startAutoSlide);
+                
+                // 初始化自动轮播
+                startAutoSlide();
+            }
+            
+            // 商品数量选择功能
+            const quantityInput = document.getElementById('quantity');
+            const decreaseBtn = document.getElementById('decrease');
+            const increaseBtn = document.getElementById('increase');
+            
+            if (decreaseBtn && increaseBtn && quantityInput) {
+                decreaseBtn.addEventListener('click', function() {
+                    let currentValue = parseInt(quantityInput.value);
+                    if (currentValue > 1) {
+                        quantityInput.value = currentValue - 1;
+                    }
+                });
+                
+                increaseBtn.addEventListener('click', function() {
+                    let currentValue = parseInt(quantityInput.value);
+                    quantityInput.value = currentValue + 1;
+                });
+            }
+            
+            // 加入购物车功能
+            const addToCartBtn = document.getElementById('addToCart');
+            const cartCount = document.querySelector('.cart-count');
+            
+            if (addToCartBtn) {
+                addToCartBtn.addEventListener('click', function() {
+                    const quantity = parseInt(quantityInput.value);
+                    
+                    // 检查商品是否已在购物车中
+                    const existingItemIndex = cartItems.findIndex(item => item.id === 1);
+                    
+                    if (existingItemIndex !== -1) {
+                        // 如果商品已在购物车中，增加数量
+                        cartItems[existingItemIndex].quantity += quantity;
+                    } else {
+                        // 否则添加新商品
+                        cartItems.push({
+                            id: 1,
+                            name: "陕西眉县绿心猕猴桃",
+                            price: 28.80,
+                            quantity: quantity,
+                            image: "images/97617f3bb8d03a11ba935141c2e6455f.jpeg"
+                        });
+                    }
+                    
+                    // 更新购物车数量显示
+                    updateCartCount();
+                    
+                    // 显示添加成功提示
+                    alert(`成功添加 ${quantity} 件商品到购物车！`);
+                });
+            }
+            
+            // 从其他页面按钮跳转到商品页
+            document.querySelectorAll('[data-page]').forEach(btn => {
+                if (btn.getAttribute('data-page') === 'product' && !btn.classList.contains('nav-link')) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        switchPage('product');
+                    });
+                }
+            });
+            
+            // 新闻数据
+            const newsData = {
+                1: {
+                    title: '眉县猕猴桃荣获国家地理标志保护产品',
+                    date: '2025年10月11日',
+                    image: 'images/W020251011366636887878_ORIGIN.jpg',
+                    content: `
+                        <p>眉县猕猴桃，酸甜刚刚好。眉县位于关中平原西部，南靠秦岭、北跨渭河，是中国猕猴桃之乡、中国温泉之乡和秦岭主峰太白山所在地。全县猕猴桃种植面积30.2万亩，年产量53.9万吨，综合产值60亿元。</p>
+                        <p>眉县农业农村局局长表示："获得国家地理标志保护产品认定，是对我们多年来坚持标准化生产、品牌化经营的肯定。我们将以此为契机，进一步提升眉县猕猴桃的品牌价值和市场竞争力。"</p>
+                        <p>目前，眉县猕猴桃种植面积已达30.2万亩，年产量超过53.9万吨，成为当地农民增收致富的重要支柱产业。通过"龙头企业+合作社+农户"的模式，眉县猕猴桃实现了规模化、标准化生产。</p>
+                        <p>获得地理标志保护后，眉县猕猴桃的品牌知名度和市场价值将进一步提升，预计可为当地果农带来20%以上的增收，同时也有助于保护这一优质农产品的独特品质和声誉。</p>
+                        <p>眉县猕猴桃的独特之处在于其"酸甜刚刚好"的口感，这得益于眉县独特的地理环境和气候条件。秦岭北麓的优越生态环境，为猕猴桃的生长提供了绝佳的条件。</p>
+                    `
+                },
+                2: {
+                    title: '眉县猕猴桃：开启全球"美味之旅"',
+                    date: '2026年1月28日',
+                    image: 'images/b21c8701a18b87d6fdd2a600d26b06291e30fd96.jpg',
+                    content: `
+                        <p>眉县猕猴桃的市场半径也随之扩大，目前已出口至东南亚、俄罗斯等26个地区和国家。"通过建立海外仓和跨境物流体系，我们年出口猕猴桃1.85万吨，实现销售额1.54亿元，国际份额持续提升。"杨金娥介绍。</p>
+                        <p>据眉县商务局统计，今年眉县猕猴桃出口额突破1.54亿元，同比增长40%。其中，对东南亚国家的出口增长最为明显，同比增长达50%。</p>
+                        <p>眉县猕猴桃出口企业负责人介绍："我们的猕猴桃通过了国际有机认证和全球良好农业规范认证，符合欧盟、美国等发达国家的进口标准。今年我们新增了新加坡、马来西亚、加拿大和澳大利亚的出口渠道。"</p>
+                        <p>为了提高出口效率，眉县新建了现代化的猕猴桃冷链物流中心，采用先进的保鲜技术和全程温控系统，确保猕猴桃在长途运输中保持新鲜度和营养价值。</p>
+                        <p>业内人士分析，眉县猕猴桃出口增长的主要原因是其优良的品质和日益提升的品牌知名度。此外，随着"一带一路"倡议的深入推进，中国农产品出口迎来了新的机遇。</p>
+                        <p>展望未来，眉县计划进一步扩大猕猴桃的出口规模，争取在三年内将出口量提升到3万吨，让更多国家和地区的消费者品尝到优质的眉县猕猴桃。</p>
+                    `
+                },
+                3: {
+                    title: '陕西眉县猕猴桃的幸福守望：聚"果"成链 以果兴农',
+                    date: '2026年01月06日',
+                    image: 'images/u=3251602740,3877649081&fm=253&app=138&f=JPEG.jpg',
+                    content: `
+                        <p>陕西省宝鸡市眉县地处秦岭北麓，光照充足、昼夜温差大，全年2000小时以上的充足光照，让这里成为国内外公认的猕猴桃最佳优生区。"酸甜刚刚好"的眉县猕猴桃从这里出发，走向全国，乃至世界。</p>
+                        <p>眉县文化和旅游局局长表示："猕猴桃丰收节已成为我县乡村旅游的品牌活动。今年我们结合乡村振兴战略，推出了'农业+旅游+文化'的融合发展模式，吸引了更多游客前来体验。"</p>
+                        <p>据了解，眉县已建成30.2万亩猕猴桃标准化生产基地，年产优质猕猴桃超过53.9万吨，产值达60亿元。该产业已成为当地农民增收的重要支柱。</p>
+                        <p>眉县猕猴桃的种植历史悠久，技术成熟，形成了完整的产业链条。从种植、采摘、分拣、包装到销售，每个环节都有严格的标准和质量控制。</p>
+                        <p>来自西安的李女士带着家人参加了采摘活动，她表示："这是我第一次带孩子参加猕猴桃采摘，孩子们非常兴奋。这种亲近自然的体验比在超市买水果有意义得多。"</p>
+                        <p>眉县计划将猕猴桃产业打造成为陕西省农业的标杆产业，进一步推动农业与旅游业的深度融合，促进农民增收和乡村振兴。</p>
+                    `
+                }
+            };
+            
+            // 新闻卡片点击事件
+            const newsCards = document.querySelectorAll('.news-card');
+            newsCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const newsId = this.getAttribute('data-news');
+                    const news = newsData[newsId];
+                    
+                    // 填充新闻详情页
+                    document.getElementById('news-detail-title').textContent = news.title;
+                    document.getElementById('news-detail-date').textContent = news.date;
+                    document.getElementById('news-detail-image').style.backgroundImage = `url('${news.image}')`;
+                    document.getElementById('news-detail-content').innerHTML = news.content;
+                    
+                    // 切换到新闻详情页
+                    switchPage('news-detail');
+                });
+            });
+            
+            // 页脚链接点击事件
+            document.querySelectorAll('footer a[data-page]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    switchPage(pageId);
+                });
+            });
+            
+            // 更新购物车数量显示
+            function updateCartCount() {
+                let totalCount = 0;
+                cartItems.forEach(item => {
+                    totalCount += item.quantity;
+                });
+                cartCount.textContent = totalCount;
+            }
+            
+            // 更新购物车显示
+            function updateCartDisplay() {
+                const cartItemsContainer = document.getElementById('cart-items-container');
+                const cartSummaryContainer = document.getElementById('cart-summary-container');
+                const cartItemCountElement = document.getElementById('cart-item-count');
+                
+                // 更新购物车商品数量
+                let totalItems = 0;
+                cartItems.forEach(item => {
+                    totalItems += item.quantity;
+                });
+                cartItemCountElement.textContent = totalItems;
+                
+                // 如果购物车为空
+                if (cartItems.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="empty-cart">
+                            <div class="empty-cart-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <h3>购物车空空如也</h3>
+                            <p>您还没有添加任何商品到购物车</p>
+                            <a href="#" class="btn" data-page="product">去选购商品</a>
+                        </div>
+                    `;
+                    
+                    // 清空购物车汇总
+                    cartSummaryContainer.innerHTML = '';
+                    
+                    // 为按钮添加事件
+                    document.querySelector('.empty-cart .btn').addEventListener('click', function(e) {
+                        e.preventDefault();
+                        switchPage('product');
+                    });
+                    
+                    return;
+                }
+                
+                // 生成购物车商品列表
+                let cartItemsHTML = '<div class="cart-items">';
+                let subtotal = 0;
+                
+                cartItems.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    
+                    cartItemsHTML += `
+                        <div class="cart-item" data-item-id="${item.id}">
+                            <div class="cart-item-image" style="background-image: url('${item.image}');"></div>
+                            <div class="cart-item-info">
+                                <h3 class="cart-item-title">${item.name}</h3>
+                                <div class="cart-item-price">单价: ¥${item.price.toFixed(2)}</div>
+                                <div class="cart-item-quantity">
+                                    <span>数量: </span>
+                                    <button class="quantity-btn cart-decrease" data-index="${index}">-</button>
+                                    <span class="quantity-input cart-quantity">${item.quantity}</span>
+                                    <button class="quantity-btn cart-increase" data-index="${index}">+</button>
+                                    <button class="btn btn-secondary" style="margin-left: 15px; padding: 5px 15px; font-size: 14px;" data-index="${index}">删除</button>
+                                </div>
+                            </div>
+                            <div class="cart-item-total">¥${itemTotal.toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+                
+                cartItemsHTML += '</div>';
+                cartItemsContainer.innerHTML = cartItemsHTML;
+                
+                // 生成购物车汇总
+                const shippingFee = subtotal > 0 ? 8.00 : 0;
+                const total = subtotal + shippingFee;
+                
+                cartSummaryContainer.innerHTML = `
+                    <div class="cart-summary">
+                        <h3>订单摘要</h3>
+                        <div class="summary-row">
+                            <span>商品小计</span>
+                            <span>¥${subtotal.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>运费</span>
+                            <span>¥${shippingFee.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>总计</span>
+                            <span>¥${total.toFixed(2)}</span>
+                        </div>
+                        <div class="cart-actions">
+                            <a href="#" class="btn btn-secondary" data-page="product">继续购物</a>
+                            <button class="btn" id="checkout-btn">去结算</button>
+                        </div>
+                    </div>
+                `;
+                
+                // 为购物车中的按钮添加事件
+                // 减少数量按钮
+                document.querySelectorAll('.cart-decrease').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        if (cartItems[index].quantity > 1) {
+                            cartItems[index].quantity--;
+                            updateCartDisplay();
+                            updateCartCount();
+                        }
+                    });
+                });
+                
+                // 增加数量按钮
+                document.querySelectorAll('.cart-increase').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        cartItems[index].quantity++;
+                        updateCartDisplay();
+                        updateCartCount();
+                    });
+                });
+                
+                // 删除按钮
+                document.querySelectorAll('.cart-item-info .btn-secondary').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        cartItems.splice(index, 1);
+                        updateCartDisplay();
+                        updateCartCount();
+                    });
+                });
+                
+                // 结算按钮
+                document.getElementById('checkout-btn').addEventListener('click', function() {
+                    alert('感谢您的购买！订单已提交，我们的客服将尽快与您联系确认订单详情。');
+                    // 清空购物车
+                    cartItems = [];
+                    updateCartDisplay();
+                    updateCartCount();
+                });
+                
+                // 为继续购物按钮添加事件
+                document.querySelector('.cart-actions .btn-secondary').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    switchPage('product');
+                });
+            }
+            
+            // 初始化购物车显示
+            updateCartCount();
+            
+            // 为页面切换按钮添加事件
+            document.querySelectorAll('[data-page]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    switchPage(pageId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
